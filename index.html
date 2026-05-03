@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solarix Energy Agency</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #f8fafc;
+      color: #1e293b;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    /* Header */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    }
+
+    nav {
+      height: 75px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 800;
+      color: #f59e0b;
+    }
+
+    .logo span {
+      color: #0f766e;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-weight: 600;
+      color: #334155;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #f59e0b;
+    }
+
+    .btn {
+      display: inline-block;
+      background: linear-gradient(135deg, #f59e0b, #f97316);
+      color: white;
+      padding: 13px 25px;
+      border-radius: 30px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 10px 20px rgba(249, 115, 22, 0.25);
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 25px rgba(249, 115, 22, 0.35);
+    }
+
+    .menu-btn {
+      display: none;
+      font-size: 28px;
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      padding-top: 120px;
+      background:
+        linear-gradient(rgba(15, 118, 110, 0.82), rgba(15, 118, 110, 0.82)),
+        url("https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1600&q=80");
+      background-size: cover;
+      background-position: center;
+      color: white;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-content {
+      max-width: 700px;
+    }
+
+    .hero h1 {
+      font-size: 62px;
+      line-height: 1.1;
+      margin-bottom: 25px;
+    }
+
+    .hero h1 span {
+      color: #facc15;
+    }
+
+    .hero p {
+      font-size: 20px;
+      line-height: 1.7;
+      margin-bottom: 35px;
+      color: #ecfeff;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid white;
+      color: white;
+      padding: 13px 25px;
+      border-radius: 30px;
+      font-weight: 700;
+      transition: 0.3s;
+    }
+
+    .btn-outline:hover {
+      background: white;
+      color: #0f766e;
+    }
+
+    /* Sections */
+    section {
+      padding: 90px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .section-title h2 {
+      font-size: 42px;
+      color: #0f766e;
+      margin-bottom: 15px;
+    }
+
+    .section-title p {
+      max-width: 650px;
+      margin: auto;
+      color: #64748b;
+      font-size: 17px;
+      line-height: 1.6;
+    }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .about-img img {
+      width: 100%;
+      border-radius: 25px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    }
+
+    .about-content h3 {
+      font-size: 34px;
+      margin-bottom: 20px;
+      color: #1e293b;
+    }
+
+    .about-content p {
+      color: #64748b;
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-top: 25px;
+    }
+
+    .feature {
+      background: white;
+      padding: 18px;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+      font-weight: 700;
+    }
+
+    .feature span {
+      color: #f59e0b;
+      margin-right: 8px;
+    }
+
+    /* Services */
+    .services {
+      background: #ecfeff;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+
+    .service-card {
+      background: white;
+      padding: 35px;
+      border-radius: 25px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.07);
+      transition: 0.3s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-10px);
+    }
+
+    .service-icon {
+      width: 70px;
+      height: 70px;
+      background: linear-gradient(135deg, #facc15, #f97316);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 32px;
+      margin-bottom: 25px;
+    }
+
+    .service-card h3 {
+      font-size: 24px;
+      margin-bottom: 15px;
+      color: #0f766e;
+    }
+
+    .service-card p {
+      color: #64748b;
+      line-height: 1.7;
+    }
+
+    /* Stats */
+    .stats {
+      background: linear-gradient(135deg, #0f766e, #064e3b);
+      color: white;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 30px;
+      text-align: center;
+    }
+
+    .stat h3 {
+      font-size: 45px;
+      color: #facc15;
+      margin-bottom: 10px;
+    }
+
+    .stat p {
+      font-size: 17px;
+    }
+
+    /* Calculator */
+    .calculator {
+      background: white;
+    }
+
+    .calc-box {
+      max-width: 700px;
+      margin: auto;
+      background: #f8fafc;
+      padding: 40px;
+      border-radius: 25px;
+      box-shadow: 0 20px 45px rgba(0,0,0,0.08);
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      outline: none;
+      font-size: 16px;
+    }
+
+    .result {
+      margin-top: 25px;
+      padding: 20px;
+      border-radius: 15px;
+      background: #ecfeff;
+      display: none;
+      color: #0f766e;
+      font-weight: 700;
+      line-height: 1.8;
+    }
+
+    /* Projects */
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+
+    .project-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 25px;
+      height: 300px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+    }
+
+    .project-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: 0.4s;
+    }
+
+    .project-card:hover img {
+      transform: scale(1.1);
+    }
+
+    .project-info {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      padding: 25px;
+      background: linear-gradient(transparent, rgba(0,0,0,0.8));
+      color: white;
+    }
+
+    .project-info h3 {
+      margin-bottom: 8px;
+    }
+
+    /* Testimonials */
+    .testimonials {
+      background: #ecfeff;
+    }
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+
+    .testimonial-card {
+      background: white;
+      padding: 30px;
+      border-radius: 25px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.06);
+    }
+
+    .testimonial-card p {
+      color: #64748b;
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+
+    .testimonial-card h4 {
+      color: #0f766e;
+    }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+
+    .contact-info {
+      background: linear-gradient(135deg, #0f766e, #064e3b);
+      color: white;
+      padding: 40px;
+      border-radius: 25px;
+    }
+
+    .contact-info h3 {
+      font-size: 30px;
+      margin-bottom: 25px;
+    }
+
+    .contact-info p {
+      margin-bottom: 18px;
+      line-height: 1.7;
+    }
+
+    .contact-form {
+      background: white;
+      padding: 40px;
+      border-radius: 25px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+    }
+
+    /* Footer */
+    footer {
+      background: linear-gradient(135deg, #02111f, #0f766e);
+      color: #e2e8f0;
+      padding: 60px 0 30px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(180px, 1fr));
+      gap: 30px;
+      align-items: flex-start;
+    }
+
+    .footer-brand h3,
+    .footer-links h3,
+    .footer-contact h3,
+    .footer-newsletter h3 {
+      font-size: 20px;
+      color: #ffffff;
+      margin-bottom: 18px;
+    }
+
+    .footer-brand p,
+    .footer-contact p,
+    .footer-links a,
+    .footer-newsletter p {
+      color: #cbd5e1;
+      line-height: 1.8;
+    }
+
+    .footer-brand span,
+    .footer-links a:hover,
+    .footer-newsletter button {
+      color: #facc15;
+    }
+
+    .footer-links a {
+      display: block;
+      margin-bottom: 12px;
+      transition: color 0.25s ease;
+    }
+
+    .footer-contact p strong {
+      color: #ffffff;
+    }
+
+    .footer-newsletter {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .footer-newsletter input {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.15);
+      background: rgba(255,255,255,0.08);
+      color: #f8fafc;
+      outline: none;
+    }
+
+    .footer-newsletter input::placeholder {
+      color: rgba(255,255,255,0.7);
+    }
+
+    .footer-newsletter button {
+      width: fit-content;
+      padding: 12px 24px;
+      background: #f59e0b;
+      border: none;
+      border-radius: 999px;
+      color: #02111f;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+
+    .footer-newsletter button:hover {
+      transform: translateY(-2px);
+      background: #fcd34d;
+    }
+
+    .footer-bottom {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      font-size: 14px;
+      color: #94a3b8;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .footer-bottom span {
+      color: #facc15;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .nav-links {
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        background: white;
+        flex-direction: column;
+        padding: 25px 0;
+        display: none;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .menu-btn {
+        display: block;
+      }
+
+      .hero h1 {
+        font-size: 42px;
+      }
+
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .service-grid,
+      .project-grid,
+      .testimonial-grid,
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 {
+        font-size: 36px;
+      }
+
+      .hero p {
+        font-size: 17px;
+      }
+
+      .section-title h2 {
+        font-size: 32px;
+      }
+
+      .service-grid,
+      .project-grid,
+      .testimonial-grid,
+      .stats-grid,
+      .features {
+        grid-template-columns: 1fr;
+      }
+
+      .calc-box,
+      .contact-form,
+      .contact-info {
+        padding: 25px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <nav>
+        <div class="logo">Solar<span>ix</span></div>
+
+        <div class="nav-links" id="navLinks">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
+          <a href="#contact" class="btn">Get Quote</a>
+        </div>
+
+        <div class="menu-btn" onclick="toggleMenu()">☰</div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-content">
+        <h1>Power Your Future With <span>Solar Energy</span></h1>
+        <p>
+          We design and install high-performance solar panel systems for homes,
+          businesses, and industries. Save money, reduce emissions, and switch
+          to clean renewable energy today.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#contact" class="btn">Request Free Quote</a>
+          <a href="#services" class="btn-outline">Explore Services</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="container">
+      <div class="section-title">
+        <h2>About Our Agency</h2>
+        <p>
+          Solarix is a professional solar energy agency providing reliable,
+          affordable, and sustainable solar power solutions.
+        </p>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-img">
+          <img src="https://images.unsplash.com/photo-1497440001374-f26997328c1b?auto=format&fit=crop&w=1200&q=80" alt="Solar Workers">
+        </div>
+
+        <div class="about-content">
+          <h3>Clean Energy For A Better Tomorrow</h3>
+          <p>
+            Our team helps clients reduce electricity bills and achieve energy
+            independence with premium solar panels, inverters, batteries, and
+            monitoring systems.
+          </p>
+          <p>
+            From consultation to installation and maintenance, we handle the
+            complete solar journey with expert support.
+          </p>
+
+          <div class="features">
+            <div class="feature"><span>✓</span> Certified Installers</div>
+            <div class="feature"><span>✓</span> Affordable Pricing</div>
+            <div class="feature"><span>✓</span> 24/7 Support</div>
+            <div class="feature"><span>✓</span> Long Warranty</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="services" id="services">
+    <div class="container">
+      <div class="section-title">
+        <h2>Our Solar Services</h2>
+        <p>
+          Complete solar energy solutions for residential, commercial, and
+          industrial needs.
+        </p>
+      </div>
+
+      <div class="service-grid">
+        <div class="service-card">
+          <div class="service-icon">☀️</div>
+          <h3>Residential Solar</h3>
+          <p>
+            Solar panel systems for homes to lower monthly electricity bills
+            and increase property value.
+          </p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">🏢</div>
+          <h3>Commercial Solar</h3>
+          <p>
+            Powerful solar solutions for offices, shops, factories, and business
+            buildings.
+          </p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">🔋</div>
+          <h3>Battery Storage</h3>
+          <p>
+            Store extra solar energy and use it during night hours or power
+            outages.
+          </p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">🛠️</div>
+          <h3>Installation</h3>
+          <p>
+            Safe, fast, and professional installation by trained solar
+            technicians.
+          </p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">📊</div>
+          <h3>Energy Audit</h3>
+          <p>
+            We analyze your energy usage and recommend the best solar system
+            size.
+          </p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">⚙️</div>
+          <h3>Maintenance</h3>
+          <p>
+            Regular inspection, cleaning, and repair services for maximum
+            performance.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="stats">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat">
+          <h3>850+</h3>
+          <p>Projects Completed</p>
+        </div>
+
+        <div class="stat">
+          <h3>12+</h3>
+          <p>Years Experience</p>
+        </div>
+
+        <div class="stat">
+          <h3>30MW</h3>
+          <p>Energy Installed</p>
+        </div>
+
+        <div class="stat">
+          <h3>98%</h3>
+          <p>Client Satisfaction</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Calculator -->
+  <section class="calculator">
+    <div class="container">
+      <div class="section-title">
+        <h2>Solar Savings Calculator</h2>
+        <p>
+          Estimate your solar system size and monthly savings.
+        </p>
+      </div>
+
+      <div class="calc-box">
+        <div class="form-group">
+          <label>Monthly Electricity Bill</label>
+          <input type="number" id="bill" placeholder="Example: 200">
+        </div>
+
+        <div class="form-group">
+          <label>Currency</label>
+          <select id="currency">
+            <option value="$">$ USD</option>
+            <option value="₹">₹ INR</option>
+            <option value="€">€ EUR</option>
+            <option value="£">£ GBP</option>
+          </select>
+        </div>
+
+        <button class="btn" onclick="calculateSavings()">Calculate Savings</button>
+
+        <div class="result" id="result"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <div class="container">
+      <div class="section-title">
+        <h2>Recent Projects</h2>
+        <p>
+          Take a look at some of our successful solar installations.
+        </p>
+      </div>
+
+      <div class="project-grid">
+        <div class="project-card">
+          <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1000&q=80" alt="Solar Project">
+          <div class="project-info">
+            <h3>Residential Rooftop</h3>
+            <p>10kW solar system installation</p>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <img src="https://images.unsplash.com/photo-1559302504-64aae6ca6b6d?auto=format&fit=crop&w=1000&q=80" alt="Solar Project">
+          <div class="project-info">
+            <h3>Commercial Building</h3>
+            <p>50kW solar power setup</p>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <img src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=1000&q=80" alt="Solar Project">
+          <div class="project-info">
+            <h3>Industrial Plant</h3>
+            <p>250kW clean energy project</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="testimonials">
+    <div class="container">
+      <div class="section-title">
+        <h2>What Clients Say</h2>
+        <p>
+          Trusted by homeowners and businesses for reliable solar energy
+          services.
+        </p>
+      </div>
+
+      <div class="testimonial-grid">
+        <div class="testimonial-card">
+          <p>
+            “Solarix reduced our electricity bill by almost 70%. The team was
+            professional and the installation was very smooth.”
+          </p>
+          <h4>— Michael R.</h4>
+        </div>
+
+        <div class="testimonial-card">
+          <p>
+            “Excellent service and great support. They helped us choose the
+            perfect solar package for our business.”
+          </p>
+          <h4>— Sarah K.</h4>
+        </div>
+
+        <div class="testimonial-card">
+          <p>
+            “Highly recommended solar agency. Great pricing, clean installation,
+            and strong after-sales service.”
+          </p>
+          <h4>— David L.</h4>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-title">
+        <h2>Get A Free Quote</h2>
+        <p>
+          Contact us today and start your journey toward clean solar power.
+        </p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h3>Contact Information</h3>
+          <p><strong>Address:</strong> 45 Green Energy Street, New York, USA</p>
+          <p><strong>Phone:</strong> +1 234 567 890</p>
+          <p><strong>Email:</strong> info@solarix.com</p>
+          <p><strong>Working Hours:</strong> Mon - Sat, 9:00 AM - 6:00 PM</p>
+        </div>
+
+        <form class="contact-form" onsubmit="sendMessage(event)">
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" required placeholder="Enter your name">
+          </div>
+
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" required placeholder="Enter your email">
+          </div>
+
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="text" required placeholder="Enter your phone">
+          </div>
+
+          <div class="form-group">
+            <label>Service Required</label>
+            <select required>
+              <option value="">Select service</option>
+              <option>Residential Solar</option>
+              <option>Commercial Solar</option>
+              <option>Battery Storage</option>
+              <option>Maintenance</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Message</label>
+            <textarea rows="5" placeholder="Tell us about your project"></textarea>
+          </div>
+
+          <button class="btn" type="submit">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>Solarix Energy</h3>
+          <p>
+            Leading the transition to smarter solar power with premium design,
+            installation, and support for residential and commercial systems.
+          </p>
+        </div>
+
+        <div class="footer-links">
+          <h3>Explore</h3>
+          <a href="#home">Home</a>
+          <a href="#about">About Us</a>
+          <a href="#services">Services</a>
+          <a href="#projects">Projects</a>
+        </div>
+
+        <div class="footer-contact">
+          <h3>Contact</h3>
+          <p><strong>Phone:</strong> +1 234 567 890</p>
+          <p><strong>Email:</strong> info@solarix.com</p>
+          <p><strong>Address:</strong> 45 Green Energy Street, New York, USA</p>
+        </div>
+
+        <div class="footer-newsletter">
+          <h3>Stay Updated</h3>
+          <p>Join our newsletter for the latest solar tips, incentives, and project news.</p>
+          <input type="email" placeholder="Enter your email address">
+          <button type="button">Subscribe</button>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2025 <span>Solarix Energy</span>. All rights reserved.</p>
+        <p>Designed for cleaner energy and brighter futures.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById("navLinks").classList.toggle("active");
+    }
+
+    function calculateSavings() {
+      const bill = Number(document.getElementById("bill").value);
+      const currency = document.getElementById("currency").value;
+      const result = document.getElementById("result");
+
+      if (!bill || bill <= 0) {
+        result.style.display = "block";
+        result.innerHTML = "Please enter a valid monthly electricity bill.";
+        return;
+      }
+
+      const monthlySavings = bill * 0.65;
+      const yearlySavings = monthlySavings * 12;
+      const systemSize = Math.ceil(bill / 20);
+
+      result.style.display = "block";
+      result.innerHTML = `
+        Estimated Solar System Size: ${systemSize} kW <br>
+        Estimated Monthly Savings: ${currency}${monthlySavings.toFixed(2)} <br>
+        Estimated Yearly Savings: ${currency}${yearlySavings.toFixed(2)}
+      `;
+    }
+
+    function sendMessage(event) {
+      event.preventDefault();
+      alert("Thank you! Your message has been sent successfully.");
+    }
+  </script>
+
+</body>
+</html>
